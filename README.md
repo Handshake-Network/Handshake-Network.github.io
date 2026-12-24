@@ -1,10 +1,10 @@
 # Salman Umer — Portfolio, Blog & Jobs
 
-Personal site for **Salman Umer**, Tech Recruiter & Business Development Specialist at Jazzari Software Solutions, Lahore.
+Personal site for **Salman Umer**, Tech Recruiter & Business Development Specialist at Jazzari Software Solutions and freelance business developer, Lahore.
 
 Built with **Next.js (App Router, static export)** and deployed to **GitHub Pages** by GitHub Actions on every push to `main`.
 
-Live: https://salmanumer86.github.io
+Live: https://handshake-network.github.io
 
 ## Sections
 

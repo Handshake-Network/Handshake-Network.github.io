@@ -52,13 +52,16 @@ const testimonials: Testimonial[] = [
   },
 ];
 
-const services = [
-  { no: "01", ic: "⇄", title: "Business Development & Client Partnerships", body: "Connecting companies with technology talent and software development opportunities. Personal introductions based on real working relationships, not cold lists." },
+const jazzariServices = [
+  { no: "01", ic: "</>", title: "Tech Recruitment & Talent Sourcing", body: "Sourcing, screening and shortlisting frontend and full-stack engineers (React, Next.js, React Native) who match your stack, seniority and team, not just keywords. From a single senior hire to a full team." },
   { no: "02", ic: "◎", title: "Software Development Outsourcing", body: "Matching businesses with reliable development teams in Pakistan, and helping software companies find the right clients. I stay involved after the contract is signed." },
-  { no: "03", ic: "</>", title: "Tech Recruitment & Talent Sourcing", body: "Sourcing, screening and shortlisting frontend and full-stack engineers (React, Next.js, React Native) who match your stack, seniority and team, not just keywords." },
-  { no: "04", ic: "✚", title: "Technology Hiring Support", body: "Helping startups, founders and CTOs build stronger technical teams, from a single senior hire to a full team. Every shortlist is checked properly before it reaches you." },
-  { no: "05", ic: "in", title: "LinkedIn Profile Optimization", body: "Helping developers and founders get found and taken seriously on LinkedIn. A clear headline, summary and experience section that turn profile views into real conversations." },
-  { no: "06", ic: "✎", title: "CV Optimization & Career Guidance", body: "Improving developer CVs so they get past screening, plus practical advice on where to apply, how to interview and how to judge an offer." },
+  { no: "03", ic: "⇄", title: "Tech Partnerships", body: "Long-term hiring and delivery partnerships for companies in the Gulf and worldwide. Personal introductions based on real working relationships, not cold lists." },
+];
+
+const freelanceServices = [
+  { no: "04", ic: "↗", title: "Business Development for Any Industry", body: "For businesses outside tech that need more clients. I help you find the right prospects, reach out to them and turn first conversations into working relationships." },
+  { no: "05", ic: "in", title: "LinkedIn Profile Optimization", body: "For professionals, freelancers and business owners. A clear headline, summary and experience section that help the right people find you and understand what you do." },
+  { no: "06", ic: "✎", title: "Project & Job Hunting", body: "For individuals looking for freelance projects or a new job. I help you search across different platforms, improve your CV and profile, and apply for work that fits you." },
 ];
 
 const audiences = [
@@ -68,6 +71,9 @@ const audiences = [
   "HR & talent acquisition teams",
   "Software development companies",
   "Companies seeking reliable outsourcing partners",
+  "Businesses outside tech that want more clients",
+  "Freelancers looking for projects",
+  "Professionals and job seekers",
 ];
 
 const timeline = [
@@ -101,9 +107,30 @@ const personLd = {
   worksFor: { "@type": "Organization", name: site.company },
   address: { "@type": "PostalAddress", addressLocality: site.location.city, addressCountry: site.location.countryCode },
   sameAs: [site.linkedin],
-  knowsAbout: ["Business Development", "B2B Partnerships", "Software Outsourcing", "Lead Generation", "Technical Recruiting", "React", "Next.js", "React Native"],
+  knowsAbout: ["Business Development", "B2B Partnerships", "Software Outsourcing", "Lead Generation", "Technical Recruiting", "LinkedIn Profile Optimization", "Job Search Support", "React", "Next.js", "React Native"],
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of the Punjab" },
 };
+
+function ServiceGroup({ id, title, note, items }: { id?: string; title: string; note: string; items: typeof jazzariServices }) {
+  return (
+    <div className="svc-group" id={id}>
+      <div className="svc-group-head">
+        <h3>{title}</h3>
+        <p>{note}</p>
+      </div>
+      <div className="svc-grid stagger-grid">
+        {items.map((s) => (
+          <div className="svc" key={s.no}>
+            <span className="no">{s.no}</span>
+            <div className="ic">{s.ic}</div>
+            <h4>{s.title}</h4>
+            <p>{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const latest = [...getAll("blog"), ...getAll("advice")].sort((a, b) => (a.meta.date < b.meta.date ? 1 : -1)).slice(0, 3);
@@ -120,25 +147,25 @@ export default function Home() {
       <header className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <span className="eyebrow">Business Development · Tech Recruitment · Partnerships</span>
+            <span className="eyebrow">Tech Recruiter · Business Development Specialist</span>
             <h1 className="hero-title">
-              Connecting companies with the <span className="gold">right</span> talent, teams and partnerships.
+              Connecting companies and people with the <span className="gold">right</span> opportunities.
             </h1>
             <p className="hero-sub">
-              I help companies hire software engineers, outsource development and build long-term technology partnerships. I also write code myself, so I know who delivers.
+              At Jazzari, I connect companies with software engineers who deliver. Through my freelance brand, Handshake Network, I help businesses in any industry find clients, and help individuals improve their LinkedIn profile and find projects and jobs.
             </p>
             <div className="hero-cta">
               <a className="btn btn-gold" href="#contact?topic=Hiring%20software%20engineers">
-                Let&apos;s talk hiring →
+                Hire engineers →
               </a>
-              <a className="btn btn-ghost" href="#contact?topic=Partnership%20%2F%20outsourcing">
-                Explore a partnership
+              <a className="btn btn-ghost" href="#freelance">
+                See freelance services
               </a>
             </div>
             <div className="hero-trust">
               <span className="tdot" />
               <span>
-<b>12K+ network</b> · working relationships with reputable software companies in Pakistan
+<b>13K+ network</b> · working relationships with reputable software companies in Pakistan
               </span>
             </div>
             <div className="hero-loc">
@@ -147,11 +174,11 @@ export default function Home() {
           </div>
           <div className="portrait">
             <div className="frame">
-              <img className="photo" src="/headshot.jpg" alt="Salman Umer, Tech Recruiter & Business Development Specialist" width="300" height="300" fetchPriority="high" />
+              <img className="photo" src="/headshot.jpg" alt="Salman Umer, Tech Recruiter and Business Development Specialist" width="300" height="300" fetchPriority="high" />
             </div>
             <span className="badge">
               <span className="bdot" />
-              Hiring &amp; <em className="grow">partnerships</em>
+              Hiring &amp; <em className="grow">growth</em>
             </span>
           </div>
         </div>
@@ -165,7 +192,7 @@ export default function Home() {
             <span>Writing React</span>
           </div>
           <div className="stat">
-            <b data-count="12" data-suffix="K+">12K+</b>
+            <b data-count="13" data-suffix="K+">13K+</b>
             <span>Professional network</span>
           </div>
           <div className="stat">
@@ -188,16 +215,17 @@ export default function Home() {
               People, product <span className="em">and</span> partnerships. I work on all three.
             </h2>
             <div className="about-body">
-              <p>I connect companies with engineers who can actually do the work. I can tell the difference because I write code myself.</p>
+              <p>I do two kinds of work. With <strong>Jazzari</strong>, I connect companies with engineers who can actually do the work. I can tell the difference because I write code myself.</p>
+              <p>Through <strong>Handshake Network</strong>, my freelance brand, I offer business development to companies outside tech, and I work one to one with individuals: improving their LinkedIn profiles and helping them find projects and jobs on different platforms.</p>
               <p>
                 <strong>React, Next.js and React Native</strong>, hands on, alongside the recruiting. I&apos;m not going to claim I can grade a senior engineer&apos;s architecture. What I can do is read their repo, follow the conversation, and ask a second question instead of nodding at a buzzword. That&apos;s usually enough to keep the wrong people off your shortlist, which is where most of the value in screening sits.
               </p>
               <p>
-                I work with startups, software houses and growing companies that need to hire engineers, strengthen a team, or find a reliable delivery partner. Most of it is frontend and full stack work for companies in <strong>Pakistan and the Gulf</strong>. When a project needs design as well as build, I bring in designers for UI and UX, branding and graphics. I worked in Dubai for two years, so the Gulf is familiar ground.
+                On the tech side, I work with startups, software houses and growing companies that need to hire engineers, strengthen a team, or find a reliable delivery partner. Most of it is frontend and full stack work for companies in <strong>Pakistan and the Gulf</strong>. When a project needs design as well as build, I bring in designers for UI and UX, branding and graphics. I worked in Dubai for two years, so the Gulf is familiar ground.
               </p>
               <p>Before recruiting I spent years in operations and database administration, running teams and processes rather than writing job specs. That&apos;s where the read on people comes from.</p>
               <p>I also help developers find their way in the job market by improving their CVs, sharpening their LinkedIn profiles and pointing them to the right opportunities. A candidate who was treated properly comes back.</p>
-              <p>If you&apos;re hiring, building a team, or short on development capacity, message me.</p>
+              <p>If you&apos;re hiring, looking for clients, or searching for your next project or job, message me.</p>
             </div>
             <div className="audiences">
               <h4>Who I work with</h4>
@@ -210,8 +238,9 @@ export default function Home() {
           </div>
           <aside className="about-card">
             <h3>At a glance</h3>
-            <div className="row"><span>Role</span><b>BD &amp; Tech Recruitment Specialist</b></div>
+            <div className="row"><span>Role</span><b>Tech Recruiter &amp; BD Specialist</b></div>
             <div className="row"><span>Company</span><b>Jazzari Software Solutions</b></div>
+            <div className="row"><span>Freelance</span><b>Handshake Network</b></div>
             <div className="row"><span>Based in</span><b>Lahore, Pakistan</b></div>
             <div className="row"><span>Hands-on</span><b>React · Next.js · React Native</b></div>
             <div className="row"><span>Focus</span><b>Hiring · Outsourcing · Partnerships</b></div>
@@ -225,18 +254,15 @@ export default function Home() {
         <div className="wrap">
           <div className="sec-head center reveal">
             <span className="eyebrow center">What I do</span>
-            <h2 className="sec-title">Business development, hiring &amp; outsourcing</h2>
-            <p>Support for companies that need talent, teams or partners, and for the developers and software houses on the other side.</p>
+            <h2 className="sec-title">Tech hiring and freelance services</h2>
+            <p>Companies come to me for engineers and development teams. Businesses in other industries and individuals work with me directly.</p>
           </div>
-          <div className="svc-grid stagger-grid">
-            {services.map((s) => (
-              <div className="svc" key={s.no}>
-                <span className="no">{s.no}</span>
-                <div className="ic">{s.ic}</div>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </div>
-            ))}
+          <ServiceGroup title="With Jazzari" note="Tech hiring, outsourcing and partnerships for Gulf and global teams." items={jazzariServices} />
+          <ServiceGroup id="freelance" title="Freelance services with Handshake Network" note="For businesses outside tech, and for individuals." items={freelanceServices} />
+          <div className="svc-cta">
+            <a className="btn btn-gold" href="#contact?topic=Freelance%20services">
+              Ask about freelance services →
+            </a>
           </div>
         </div>
       </section>
@@ -406,7 +432,7 @@ export default function Home() {
             <h2>
               Let&apos;s connect the <span className="gold">right</span> people.
             </h2>
-            <p>Hiring, building a technology team, looking for development support, or exploring a partnership? Send a message and I&apos;ll get back to you.</p>
+            <p>Hiring engineers, growing your business, improving your LinkedIn profile, or looking for projects or a job? Send a message and I&apos;ll get back to you.</p>
             <div className="contact-methods">
               <a className="cmethod" href={`mailto:${site.email}`}>
                 <span className="ic"><Icon name="i-gmail" /></span>

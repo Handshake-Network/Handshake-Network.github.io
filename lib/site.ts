@@ -1,16 +1,16 @@
 export const site = {
-  url: "https://salmanumer86.github.io",
+  url: "https://handshake-network.github.io",
   name: "Salman Umer",
-  title: "Salman Umer | Business Development & Tech Recruitment Specialist",
+  title: "Salman Umer | Tech Recruiter & Business Development Specialist",
   description:
-    "Salman Umer, Business Development & Tech Recruitment Specialist in Lahore. I help companies hire software engineers, find outsourcing teams and build long-term partnerships. I also write code myself, so I know who delivers.",
+    "Salman Umer, Tech Recruiter & Business Development Specialist in Lahore. I connect companies with software engineers who deliver, and offer freelance business development, LinkedIn profile optimization and project and job hunting support.",
   email: "salmanumer.dev@gmail.com",
   phone: "+923010147927",
   phoneDisplay: "+92 301 0147 927",
   linkedin: "https://www.linkedin.com/in/salmanumer",
   company: "Jazzari Software Solutions",
   location: { city: "Lahore", country: "Pakistan", countryCode: "PK" },
-  jobTitle: "Business Development & Tech Recruitment Specialist",
+  jobTitle: "Tech Recruiter & Business Development Specialist",
 } as const;
 
 export const absoluteUrl = (path = "/") => new URL(path, site.url).toString();

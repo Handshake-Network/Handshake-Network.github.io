@@ -81,7 +81,7 @@ export function ContactForm() {
         <label htmlFor="cf_company">
           Company / topic <span className="opt">(optional)</span>
         </label>
-        <input type="text" id="cf_company" name="company" placeholder="Hiring / business development / LinkedIn profile / job search" value={topic} onChange={(e) => setTopic(e.target.value)} />
+        <input type="text" id="cf_company" name="company" placeholder="Hiring / sourcing / business development / profile" value={topic} onChange={(e) => setTopic(e.target.value)} />
       </div>
       <div className="field">
         <label htmlFor="cf_message">Message</label>

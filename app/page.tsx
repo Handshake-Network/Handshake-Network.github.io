@@ -59,9 +59,18 @@ const jazzariServices = [
 ];
 
 const freelanceServices = [
-  { no: "04", ic: "↗", title: "Business Development for Any Industry", body: "For businesses outside tech that need more clients. I help you find the right prospects, reach out to them and turn first conversations into working relationships." },
-  { no: "05", ic: "in", title: "LinkedIn Profile Optimization", body: "For professionals, freelancers and business owners. A clear headline, summary and experience section that help the right people find you and understand what you do." },
-  { no: "06", ic: "✎", title: "Project & Job Hunting", body: "For individuals looking for freelance projects or a new job. I help you search across different platforms, improve your CV and profile, and apply for work that fits you." },
+  { no: "04", ic: "↗", title: "Business Development", body: "For businesses outside tech that need more clients. I help you find the right prospects, reach out to them and turn first conversations into working relationships." },
+  { no: "05", ic: "in", title: "Profile Optimization", body: "For professionals, freelancers and business owners. A clear headline, summary and experience section that help the right people find you and understand what you do." },
+  { no: "06", ic: "✎", title: "Lead Generation & Sourcing", body: "Leads that match your market and your ideal client, and experienced professionals for your team or project, from engineers and designers to sales and marketing people." },
+];
+
+const talent = [
+  { title: "Software engineers", body: "Frontend, backend and full-stack engineers for product and client work." },
+  { title: "Developers", body: "Web and mobile developers for new builds, updates and ongoing support." },
+  { title: "Graphic designers", body: "Branding, social media, marketing and UI design." },
+  { title: "Content writers", body: "Website copy, blogs, SEO content and social posts." },
+  { title: "HR professionals", body: "Recruitment, onboarding and day-to-day people operations." },
+  { title: "Sales & marketing professionals", body: "People who can find leads, talk to clients and promote your business." },
 ];
 
 const audiences = [
@@ -72,8 +81,7 @@ const audiences = [
   "Software development companies",
   "Companies seeking reliable outsourcing partners",
   "Businesses outside tech that want more clients",
-  "Freelancers looking for projects",
-  "Professionals and job seekers",
+  "Freelancers, consultants and professionals",
 ];
 
 const timeline = [
@@ -107,7 +115,7 @@ const personLd = {
   worksFor: { "@type": "Organization", name: site.company },
   address: { "@type": "PostalAddress", addressLocality: site.location.city, addressCountry: site.location.countryCode },
   sameAs: [site.linkedin],
-  knowsAbout: ["Business Development", "B2B Partnerships", "Software Outsourcing", "Lead Generation", "Technical Recruiting", "LinkedIn Profile Optimization", "Job Search Support", "React", "Next.js", "React Native"],
+  knowsAbout: ["Business Development", "B2B Partnerships", "Software Outsourcing", "Lead Generation", "Technical Recruiting", "LinkedIn Profile Optimization", "Talent Sourcing", "React", "Next.js", "React Native"],
   alumniOf: { "@type": "CollegeOrUniversity", name: "University of the Punjab" },
 };
 
@@ -152,7 +160,7 @@ export default function Home() {
               Connecting companies and people with the <span className="gold">right</span> opportunities.
             </h1>
             <p className="hero-sub">
-              At Jazzari, I connect companies with software engineers who deliver. Through my freelance brand, The Handshake Network, I help businesses in any industry find clients, and help individuals improve their LinkedIn profile and find projects and jobs.
+              At Jazzari, I connect companies with software engineers who deliver. Through my freelance brand, The Handshake Network, I help businesses in any industry find clients, and help professionals build a stronger LinkedIn profile. I also source experienced people for your team.
             </p>
             <div className="hero-cta">
               <a className="btn btn-gold" href="#contact?topic=Hiring%20software%20engineers">
@@ -216,7 +224,7 @@ export default function Home() {
             </h2>
             <div className="about-body">
               <p>I do two kinds of work. With <strong>Jazzari</strong>, I connect companies with engineers who can actually do the work. I can tell the difference because I write code myself.</p>
-              <p>Through <strong>The Handshake Network</strong>, my freelance brand, I offer business development to companies outside tech, and I work one to one with individuals: improving their LinkedIn profiles and helping them find projects and jobs on different platforms.</p>
+              <p>Through <strong>The Handshake Network</strong>, my freelance brand, I offer business development, profile optimization, and lead generation and sourcing. That includes access to experienced engineers, developers, designers, writers, HR, and sales and marketing professionals.</p>
               <p>
                 <strong>React, Next.js and React Native</strong>, hands on, alongside the recruiting. I&apos;m not going to claim I can grade a senior engineer&apos;s architecture. What I can do is read their repo, follow the conversation, and ask a second question instead of nodding at a buzzword. That&apos;s usually enough to keep the wrong people off your shortlist, which is where most of the value in screening sits.
               </p>
@@ -258,11 +266,41 @@ export default function Home() {
             <p>Companies come to me for engineers and development teams. Businesses in other industries and individuals work with me directly.</p>
           </div>
           <ServiceGroup title="With Jazzari" note="Tech hiring, outsourcing and partnerships for Gulf and global teams." items={jazzariServices} />
-          <ServiceGroup id="freelance" title="Freelance services with The Handshake Network" note="For businesses outside tech, and for individuals." items={freelanceServices} />
+          <ServiceGroup id="freelance" title="Freelance services with The Handshake Network" note="For businesses in any industry, and for professionals." items={freelanceServices} />
           <div className="svc-cta">
             <a className="btn btn-gold" href="#contact?topic=Freelance%20services">
               Ask about freelance services →
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* SOURCING */}
+      <section className="section" id="sourcing">
+        <div className="wrap">
+          <div className="sec-head center reveal">
+            <span className="eyebrow center">Sourcing</span>
+            <h2 className="sec-title">Access to experienced professionals</h2>
+            <p>Need the right person for your team or project? I have access to experienced people across these fields, and I can introduce you.</p>
+          </div>
+          <div className="svc-grid stagger-grid">
+            {talent.map((t) => (
+              <div className="svc talent" key={t.title}>
+                <h3>{t.title}</h3>
+                <p>{t.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="talent-cta reveal">
+            <p>To get access, book an appointment or send me a message through the contact form.</p>
+            <div className="hero-cta">
+              <a className="btn btn-gold" href={site.bookingUrl} target="_blank" rel="noopener">
+                <Icon name="i-calendar" /> Book an appointment
+              </a>
+              <a className="btn btn-ghost" href="#contact?topic=Sourcing%20professionals">
+                Send a message
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -432,7 +470,7 @@ export default function Home() {
             <h2>
               Let&apos;s connect the <span className="gold">right</span> people.
             </h2>
-            <p>Hiring engineers, growing your business, improving your LinkedIn profile, or looking for projects or a job? Send a message and I&apos;ll get back to you.</p>
+            <p>Hiring engineers, growing your business, sourcing professionals, or improving your LinkedIn profile? Send a message or book an appointment.</p>
             <div className="contact-methods">
               <a className="cmethod" href={`mailto:${site.email}`}>
                 <span className="ic"><Icon name="i-gmail" /></span>
@@ -445,6 +483,10 @@ export default function Home() {
               <a className="cmethod" href={site.linkedin} target="_blank" rel="noopener">
                 <span className="ic"><Icon name="i-linkedin" /></span>
                 <span className="txt"><small>LinkedIn</small><span>/in/salmanumer</span></span>
+              </a>
+              <a className="cmethod" href={site.bookingUrl} target="_blank" rel="noopener">
+                <span className="ic"><Icon name="i-calendar" /></span>
+                <span className="txt"><small>Google Calendar</small><span>Book an appointment</span></span>
               </a>
               <div className="cmethod as-static">
                 <span className="ic"><Icon name="i-pin" /></span>

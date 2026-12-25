@@ -8,12 +8,12 @@ export function Footer() {
       <div className="foot-inner">
         <div className="foot-brand">
           <span className="brand-logo foot-logo">
-            <img src="/handshake-network-logo.svg" alt="Handshake Network" width="40" height="40" />
+            <img src="/handshake-network-logo.svg" alt="The Handshake Network" width="40" height="40" />
           </span>
           <div>
             © {new Date().getFullYear()} <b>{site.name}</b>
             <br />
-            Tech Recruiter at {site.company} · Handshake Network
+            Tech Recruiter at {site.company} · The Handshake Network
           </div>
         </div>
         <nav className="foot-links" aria-label="Site">

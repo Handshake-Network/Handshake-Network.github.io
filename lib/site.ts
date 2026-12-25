@@ -1,5 +1,5 @@
 export const site = {
-  url: "https://handshake-network.github.io",
+  url: "https://the-handshake-network.github.io",
   name: "Salman Umer",
   title: "Salman Umer | Tech Recruiter & Business Development Specialist",
   description:

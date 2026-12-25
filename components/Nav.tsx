@@ -65,12 +65,12 @@ export function Nav() {
   return (
     <nav className={`nav${scrolled ? " scrolled" : ""}${open ? " open" : ""}`}>
       <div className="nav-inner">
-        <Link href="/" className="brand" aria-label="Handshake Network home">
+        <Link href="/" className="brand" aria-label="The Handshake Network home">
           <span className="brand-logo">
-            <img src="/handshake-network-logo.svg" alt="Handshake Network" width="48" height="48" />
+            <img src="/handshake-network-logo.svg" alt="The Handshake Network" width="48" height="48" />
           </span>
           <span className="brand-name">
-            Handshake<small>Network</small>
+            The Handshake<small>Network</small>
           </span>
         </Link>
         <ul>

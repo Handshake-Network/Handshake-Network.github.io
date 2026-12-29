@@ -9,7 +9,7 @@ export const site = {
   phoneDisplay: "+92 301 0147 927",
   // Opens a Google Calendar invite to Salman. Replace with the Google Calendar booking page link once it exists.
   bookingUrl:
-    "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Appointment%20with%20Salman%20Umer%20%7C%20The%20Handshake%20Network&details=What%20would%20you%20like%20to%20discuss%3F&add=salmanumer.dev%40gmail.com",
+    "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Appointment%20with%20Salman%20Umer%20%7C%20Handshake%20Network&details=What%20would%20you%20like%20to%20discuss%3F&add=salmanumer.dev%40gmail.com",
   linkedin: "https://www.linkedin.com/in/salmanumer",
   company: "Jazzari Software Solutions",
   location: { city: "Lahore", country: "Pakistan", countryCode: "PK" },

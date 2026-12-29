@@ -160,7 +160,7 @@ export default function Home() {
               Connecting companies and people with the <span className="gold">right</span> opportunities.
             </h1>
             <p className="hero-sub">
-              At Jazzari, I connect companies with software engineers who deliver. Through my freelance brand, The Handshake Network, I help businesses in any industry find clients, and help professionals build a stronger LinkedIn profile. I also source experienced people for your team.
+              At Jazzari, I connect companies with software engineers who deliver. Through my freelance brand, Handshake Network, I help businesses in any industry find clients, and help professionals build a stronger LinkedIn profile. I also source experienced people for your team.
             </p>
             <div className="hero-cta">
               <a className="btn btn-gold" href="#contact?topic=Hiring%20software%20engineers">
@@ -224,7 +224,7 @@ export default function Home() {
             </h2>
             <div className="about-body">
               <p>I do two kinds of work. With <strong>Jazzari</strong>, I connect companies with engineers who can actually do the work. I can tell the difference because I write code myself.</p>
-              <p>Through <strong>The Handshake Network</strong>, my freelance brand, I offer business development, profile optimization, and lead generation and sourcing. That includes access to experienced engineers, developers, designers, writers, HR, and sales and marketing professionals.</p>
+              <p>Through <strong>Handshake Network</strong>, my freelance brand, I offer business development, profile optimization, and lead generation and sourcing. That includes access to experienced engineers, developers, designers, writers, HR, and sales and marketing professionals.</p>
               <p>
                 <strong>React, Next.js and React Native</strong>, hands on, alongside the recruiting. I&apos;m not going to claim I can grade a senior engineer&apos;s architecture. What I can do is read their repo, follow the conversation, and ask a second question instead of nodding at a buzzword. That&apos;s usually enough to keep the wrong people off your shortlist, which is where most of the value in screening sits.
               </p>
@@ -248,7 +248,7 @@ export default function Home() {
             <h3>At a glance</h3>
             <div className="row"><span>Role</span><b>Tech Recruiter &amp; BD Specialist</b></div>
             <div className="row"><span>Company</span><b>Jazzari Software Solutions</b></div>
-            <div className="row"><span>Freelance</span><b>The Handshake Network</b></div>
+            <div className="row"><span>Freelance</span><b>Handshake Network</b></div>
             <div className="row"><span>Based in</span><b>Lahore, Pakistan</b></div>
             <div className="row"><span>Hands-on</span><b>React · Next.js · React Native</b></div>
             <div className="row"><span>Focus</span><b>Hiring · Outsourcing · Partnerships</b></div>
@@ -266,7 +266,7 @@ export default function Home() {
             <p>Companies come to me for engineers and development teams. Businesses in other industries and individuals work with me directly.</p>
           </div>
           <ServiceGroup title="With Jazzari" note="Tech hiring, outsourcing and partnerships for Gulf and global teams." items={jazzariServices} />
-          <ServiceGroup id="freelance" title="Freelance services with The Handshake Network" note="For businesses in any industry, and for professionals." items={freelanceServices} />
+          <ServiceGroup id="freelance" title="Freelance services with Handshake Network" note="For businesses in any industry, and for professionals." items={freelanceServices} />
           <div className="svc-cta">
             <a className="btn btn-gold" href="#contact?topic=Freelance%20services">
               Ask about freelance services →

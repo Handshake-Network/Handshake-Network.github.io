@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Marcellus, Plus_Jakarta_Sans } from "next/font/google";
 import { site } from "@/lib/site";
 import { IconSprite } from "@/components/Icons";
 import "./globals.css";
@@ -21,11 +21,13 @@ const sans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const brand = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-brand", display: "swap" });
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: site.title,
-    template: `%s | ${site.name}`,
+    template: `%s | ${site.brand}`,
   },
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
@@ -36,7 +38,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "profile",
-    siteName: site.name,
+    siteName: site.brand,
     title: site.title,
     description: site.description,
     url: site.url,
@@ -70,7 +72,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(!t)t
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${serif.variable} ${brand.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -70,8 +70,7 @@ export function Nav() {
             <img src="/handshake-network-logo.svg" alt="Handshake Network" width="48" height="48" />
           </span>
           <span className="brand-name">
-            <span>Handshake</span>
-            <small>Network</small>
+            Handshake <span>Network</span>
           </span>
         </Link>
         <ul>

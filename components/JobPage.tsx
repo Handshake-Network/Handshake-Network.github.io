@@ -16,7 +16,7 @@ export function jobMetadata(slug: string): Metadata {
     description,
     alternates: { canonical: `/jobs/${slug}/` },
     keywords: [...meta.stack, meta.location, "jobs", "hiring"],
-    openGraph: { type: "website", title: `${title} | ${site.name}`, description, url: absoluteUrl(`/jobs/${slug}/`) },
+    openGraph: { type: "website", title: `${title} | ${site.brand}`, description, url: absoluteUrl(`/jobs/${slug}/`) },
     robots: meta.draft || !isJobOpen(meta) ? { index: false, follow: true } : undefined,
   };
 }

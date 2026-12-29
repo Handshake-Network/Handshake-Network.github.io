@@ -1,7 +1,8 @@
 export const site = {
   url: "https://handshake-network.github.io",
   name: "Salman Umer",
-  title: "Salman Umer | Tech Recruiter & Business Development Specialist",
+  brand: "Handshake Network",
+  title: "Handshake Network | Salman Umer, Tech Recruiter",
   description:
     "Salman Umer, Tech Recruiter & Business Development Specialist in Lahore. I connect companies with software engineers who deliver, and offer freelance business development, profile optimization, and lead generation and sourcing.",
   email: "salmanumer.dev@gmail.com",

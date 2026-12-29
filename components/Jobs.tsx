@@ -11,7 +11,7 @@ export const jobsListingMetadata: Metadata = {
   title: "Jobs",
   description: label.blurb,
   alternates: { canonical: "/jobs/" },
-  openGraph: { type: "website", title: `Jobs | ${site.name}`, description: label.blurb, url: absoluteUrl("/jobs/") },
+  openGraph: { type: "website", title: `Jobs | ${site.brand}`, description: label.blurb, url: absoluteUrl("/jobs/") },
 };
 
 export function JobsListing() {

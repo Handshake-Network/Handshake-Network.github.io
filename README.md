@@ -4,7 +4,7 @@ Personal site for **Salman Umer**, Tech Recruiter & Business Development Special
 
 Built with **Next.js (App Router, static export)** and deployed to **GitHub Pages** by GitHub Actions on every push to `main`.
 
-Live: https://the-handshake-network.github.io
+Live: https://handshake-network.github.io
 
 ## Sections
 
